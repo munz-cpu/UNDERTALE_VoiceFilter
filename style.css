@@ -1,0 +1,53 @@
+*{box-sizing:border-box}
+body{--bg:#101010;--ink:#fafafa;--panel:#191919;--line:#353535;--muted:#aaa;--dot:#303030;margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all}
+body.light{--bg:#fafafa;--ink:#161616;--panel:#ededed;--line:#d5d5d5;--muted:#595959;--dot:#d7d7d7}
+main,nav,footer{width:min(1160px,89%);margin:auto}
+header,section{border-bottom:1px solid var(--line)}
+a,button{color:inherit;cursor:pointer;text-decoration:none}
+button{font:inherit;border:1px solid var(--line);background:transparent;border-radius:6px}
+a:hover,summary:hover{ text-decoration:underline }
+nav,.brand,.strip,.track,#download,footer,.tag{display:flex;align-items:center}
+nav{height:80px;gap:34px;font-size:14px;font-weight:600}
+.brand{margin-right:auto;font:bold 23px Arial;letter-spacing:-1px;gap:10px}
+.brand img{width:38px}
+.light .brand img{filter:invert(1)}
+#theme{font-size:23px;width:38px;height:38px;line-height:1}
+.hero{display:grid;grid-template-columns:46% 49%;justify-content:space-between;align-items:center;padding:clamp(64px,7vw,106px) 0}
+.tag,.strip,small,.eyebrow,#digest{font:13px Consolas,monospace;color:var(--muted);letter-spacing:.06em}
+i{background:var(--ink);width:7px;height:7px;margin-right:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(50px,5.8vw,78px);letter-spacing:-.078em;line-height:1.16;margin:23px 0;font-weight:900}
+h1 span{color:#888}
+p,footer{color:var(--muted);letter-spacing:-.028em;line-height:1.85}
+.intro p{font-size:clamp(15px,1.34vw,18px)}
+#download,#play,#tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
+#download{margin:34px 0 13px;padding:14px 22px;gap:13px;font-size:17px;font-weight:700}
+#download span{font:24px Arial;margin-left:22px}
+button:hover{border-color:var(--ink);filter:brightness(.85)}
+small{letter-spacing:0}
+#demo{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.screen{background:radial-gradient(var(--dot) 1px,transparent 1px) center/13px 13px;padding:19px 22px 0}
+.strip,footer{justify-content:space-between}
+.strip{font-size:12px}
+.art{display:block;width:100%;margin:9px 0 12px}
+.track{gap:18px;padding:16px 0;border-top:1px solid var(--line);background:var(--panel)}
+#play{border-radius:50%;width:46px;height:46px;flex:none;font:18px Arial}
+strong{font:bold 26px Arial;letter-spacing:-1px}
+canvas{width:0;flex:1;height:49px}
+#tabs{padding:14px;display:flex;flex-wrap:wrap;gap:6px;background:var(--bg);border-top:1px solid var(--line)}
+#tabs button{flex:auto;padding:8px 6px;font:600 13px Arial}
+section:not(.hero){padding:64px 0}
+h2{font-size:34px;letter-spacing:-.055em;margin:10px 0 34px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.steps>div{border-top:1px solid var(--line);padding-top:18px}
+h3{margin:12px 0 6px;letter-spacing:-.04em}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;list-style:none;font-weight:600}
+summary:after{content:'＋';float:right}details[open] summary:after{content:'−'}
+details p{padding-bottom:16px;overflow-wrap:anywhere}
+footer{padding:32px 0;gap:12px;flex-wrap:wrap;font-size:13px}
+@media(max-width:900px){
+.hero,.steps{grid-template-columns:1fr;gap:34px}.hero{padding:48px 0}#demo{width:100%;max-width:580px;margin:auto}.intro{text-align:center}.tag{justify-content:center}#download{margin:26px auto 12px}h1{font-size:clamp(44px,10vw,70px)}h2{text-align:center;font-size:28px}section:not(.hero){padding:44px 0}}
+@media(max-width:560px){nav{gap:14px;font-size:13px;height:64px}.brand{font-size:19px;gap:6px}.brand img{width:30px}nav a[href="#demo"]{display:none}#theme{width:32px;height:32px}.screen{padding:15px 14px 0}.track{gap:12px}strong{font-size:22px}#tabs button{min-width:21%}.intro p{font-size:14px}#download{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:no-preference){.playing #bot{animation:bob .32s ease-in-out infinite alternate}@keyframes bob{to{transform:translate(144px,-6px) scale(6)}}}
+.hero>*{min-width:0}.art{max-width:100%}#digest{word-break:break-all}

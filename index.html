@@ -1,22 +1,36 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vox Relay — Windows 다운로드</title><link rel="icon" href="logo.svg">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#101012;color:#faf9ff;font:16px/1.65 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all}main,nav,footer{width:min(1140px,90%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:84px;border-bottom:1px solid #343439}a{color:inherit;text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}.brand{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-1px;font-weight:750}.brand img{width:43px}nav a{font-size:15px;margin-left:22px}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:90px 0 76px}h1,h2,p{margin:0}h1{font-size:clamp(42px,5.4vw,76px);line-height:1.16;letter-spacing:-.068em;margin:21px 0 24px}em{color:#bcafff;font-style:normal}p{color:#c1c0cb;line-height:1.8}.desc{font-size:18px;max-width:445px}.meta{font:14px Consolas,monospace;color:#b8b6c5}.eyebrow{font:600 14px Consolas,monospace;color:#bcafff;letter-spacing:1px}button{cursor:pointer;font:inherit;color:inherit;border:0;background:none}button:focus-visible,a:focus-visible{outline:3px solid #9580ff;outline-offset:4px}.download{display:flex;gap:13px;align-items:center;justify-content:center;background:#c0b3ff;color:#121019;font-size:18px;font-weight:700;padding:16px 28px;border-radius:9px;margin:34px 0 13px}.download:hover{background:#d4cbff}.download:disabled{opacity:.8;cursor:wait}.win{width:19px;height:19px;background:conic-gradient(currentColor 0 0);clip-path:polygon(0 0,46% 0,46% 100%,0 100%,0 54%,100% 54%,100% 100%,54% 100%,54% 0,100% 0,100% 46%,0 46%)}.deck{background:#1c1c21;border:1px solid #3b3946;border-radius:18px;padding:28px;box-shadow:0 35px 100px #0004}.deck h2{font-size:36px;letter-spacing:-1px;line-height:1.3;margin-top:6px}.play{width:58px;height:58px;border-radius:50%;background:#c0b3ff;color:#17151f;font-size:24px}.play:hover{background:white}canvas{display:block;width:100%;height:164px;background:repeating-linear-gradient(90deg,#ffffff0c 0px 1px,transparent 1px 10%),#131316;border-block:1px solid #38373f;margin:23px 0}.tabs{display:flex;flex-wrap:wrap;gap:7px}.tabs button{border:1px solid #44434b;border-radius:6px;padding:6px 13px;font-size:15px;color:#d5d4df}.tabs button[aria-pressed=true],.tabs button:hover{border-color:#c0b3ff;color:#c0b3ff;background:#c0b3ff12}section:not(.hero),footer{border-top:1px solid #343439;padding:42px 0}h2{font-size:28px;letter-spacing:-1px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;margin:32px 0}h3{margin:9px 0;font-size:19px}summary{padding:15px 0;cursor:pointer}details{border-top:1px solid #303035}details p{padding-bottom:18px;overflow-wrap:anywhere}footer{color:#aaa9b5;font-size:14px;flex-wrap:wrap}#status{min-height:22px;line-height:1.6} @media(max-width:850px){.hero,.steps{grid-template-columns:1fr;gap:32px}.hero{padding:48px 0}.deck{padding:20px}nav a{margin-left:10px;font-size:14px}nav{height:70px}.brand{font-size:19px}.brand img{width:32px}h1{font-size:clamp(38px,9vw,62px)}.desc{font-size:16px}.download{width:100%}canvas{height:126px}}
-</style></head>
-<body><nav><div class="brand"><img src="logo.svg" alt="">Vox Relay</div><div><a href="#install">설치 방법</a><a href="#faq">자주 묻는 질문</a></div></nav>
-<main><section class="hero"><div><div class="eyebrow">VOX RELAY &nbsp; / &nbsp; 1.2.0</div>
-<h1>말하는 리듬대로,<br><em>캐릭터 목소리로.</em></h1>
-<p class="desc">마이크에 대고 말하면 일곱 캐릭터의 짧은 효과음이 말소리를 대신합니다. 디스코드에서도 그대로 사용하세요.</p>
-<button class="download" id="download"><span class="win"></span><span id="label">Windows용 다운로드</span></button>
-<div class="meta" id="status" role="status">Windows 10 / 11 · x64 · 75.8 MB · EXE</div></div>
-<div class="deck"><div class="row"><div><span class="meta" id="count">샘플 미리 듣기</span><h2 id="voice">Sans</h2></div><button class="play" id="play" aria-label="선택한 샘플 듣기">▶</button></div>
-<canvas id="wave" width="1024" height="320" aria-label="선택한 효과음 파형"></canvas><div class="tabs" id="tabs"></div></div></section>
-<section id="install"><h2>디스코드에서 시작하기</h2><div class="steps">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vox Relay — 실시간 캐릭터 음성 변환</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"></head>
+<body id="top"><header><nav><a class="brand" href="#top"><img src="logo.svg" alt="">Vox Relay</a>
+<a href="#demo">보이스</a><a href="#install">설치 방법</a><a href="#faq">FAQ</a>
+<button id="theme" aria-label="라이트 모드" title="테마 전환">☼</button></nav></header>
+<main><section class="hero"><div class="intro">
+<div class="tag"><i></i> WINDOWS &nbsp; / &nbsp; v1.3.2</div>
+<h1>내 목소리를<br>캐릭터처럼<span>.</span></h1>
+<p>말하는 리듬에 맞춰 캐릭터 목소리로 바꿔 보세요.<br>게임 중엔 단축키로 효과음도 함께 보낼 수 있어요.</p>
+<button id="download"><svg width="19" height="19" viewBox="0 0 19 19" fill="currentColor"><path d="M0 0h9v9H0zM10 0h9v9h-9zM0 10h9v9H0zM10 10h9v9h-9z"/></svg>Windows용 다운로드 <span>↓</span></button>
+<small>Windows 10 / 11 · x64 · 75.9 MB</small></div>
+<div id="demo"><div class="screen">
+<div class="strip"><span>◉ &nbsp; VOICE PREVIEW</span><span id="count"></span></div>
+<svg class="art" viewBox="0 0 480 190" aria-hidden="true" shape-rendering="crispEdges">
+<defs><path id="star" d="M-2 -9h4v6h2v1h5v4H4v2H2v5h-4V4h-2V2h-5v-4h5v-1h2z"/>
+<g id="bars" stroke="currentColor" stroke-width="6"><path d="M15 91v8m12-14v20m12-14v8m12-26v44m12-60v76m12-54v32m12-42v52m12-32v12m12-44v76m12-58v40m12-28v16"/></g></defs>
+<g fill="currentColor"><use href="#bars"/><use href="#bars" transform="translate(480 0) scale(-1 1)"/>
+<use href="#star" x="141" y="40"/><use href="#star" x="365" y="151"/><use href="#star" transform="translate(92 150) scale(.55)"/><use href="#star" transform="translate(395 40) scale(.65)"/>
+<g id="bot" transform="translate(144 0) scale(6)">
+<path d="M2 19V10h2V7h2V5h3V3h4V2h6v1h4v2h3v2h2v3h2v9h-2v-8h-2V8h-2V7h-2V5H10v2H8v1H6v3H4v8Z"/>
+<path d="M1 15h1v-2h3v10H2v-2H1zM31 15h-1v-2h-3v10h3v-2h1zM6 27V14h1v-3h2V9h3V8h8v1h3v2h2v3h1v13h-3v-2h-3v2h-3v-2h-3v2h-3v-2H9v2z"/>
+<path class="eyes" fill="var(--panel)" d="M11 14h2v4h-2zM19 14h2v4h-2zM14 19h4v1h-4z"/>
+</g></g></svg>
+<div class="track"><button id="play" aria-label="샘플 듣기">▶</button><strong id="voice"></strong><canvas id="wave" width="1024" height="320" aria-label="음성 파형"></canvas></div></div>
+<div id="tabs"></div></div></section>
+<section id="install"><div class="tag">01 &nbsp; / &nbsp; SETUP</div><h2>디스코드에서 시작하기</h2><div class="steps">
 <div><div class="eyebrow">01</div><h3>설치 마법사 실행</h3><p>VB-CABLE 설치와 장치 자동 선택을 체크하세요. 드라이버를 새로 설치했다면 Windows를 재시작하세요.</p></div>
 <div><div class="eyebrow">02</div><h3>목소리 선택</h3><p>Vox Relay에서 실제 마이크와 CABLE Input을 확인하고 캐릭터를 골라 ‘변환 시작’을 누르세요.</p></div>
 <div><div class="eyebrow">03</div><h3>디스코드 마이크 연결</h3><p>음성 및 비디오 설정에서 마이크는 CABLE Output으로, 스피커는 사용 중인 헤드폰으로 선택하세요.</p></div></div>
-<div id="faq"><details><summary>가상 케이블 없이도 쓸 수 있나요?</summary><p>네. 출력 장치를 헤드폰으로 설정하고 ‘내 소리 듣기’를 끄면 바로 들어볼 수 있어요.</p></details>
+</section><section id="faq"><div class="tag">02 &nbsp; / &nbsp; FAQ</div><h2>자주 묻는 질문</h2><div><details><summary>가상 케이블 없이도 쓸 수 있나요?</summary><p>네. 출력 장치를 헤드폰으로 설정하고 ‘내 소리 듣기’를 끄면 바로 들어볼 수 있어요.</p></details>
 <details><summary>내 파일로 캐릭터를 만들 수 있나요?</summary><p>캐릭터 추가를 누르고 15초 이하의 WAV, MP3, OGG Vorbis 파일을 끌어다 놓으세요. 캐릭터당 32개까지 등록할 수 있습니다.</p></details>
-<details><summary>설치 파일 정보와 SHA-256 확인</summary><p>VoxRelay-Setup-1.2.0-x64.exe · .NET 포함 · 코드 서명 없음</p><p class="meta" id="digest"></p></details></div></section></main>
+<details><summary>사운드보드는 어떻게 사용하나요?</summary><p>소리 추가로 효과음을 등록하고 버튼을 눌러 재생하세요. 다시 누르면 멈춥니다. 버튼 옆 •••에서 음량과 전역 단축키를 설정할 수 있어요.</p></details><details><summary>설치 파일 정보와 SHA-256 확인</summary><p>VoxRelay-Setup-1.3.2-x64.exe · .NET 포함 · 코드 서명 없음</p><p class="meta" id="digest"></p></details></div></section></main>
 <footer><span>Vox Relay · 비공식 팬 프로젝트</span><a href="https://www.vb-cable.com/">VB-CABLE은 VB-Audio의 기부형 소프트웨어입니다. 후원하기</a></footer>
 <script src="data.js"></script><script src="app.js"></script></body></html>
