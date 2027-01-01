@@ -1,4 +1,4 @@
-const checksum='a9350b5227cc4fc5ec23f417f557ba12a9edf430c2ddcfcc0f134824f7b73973';const voices=[
+const checksum='4698faf63c19cb9ab1328f2868a83231012cef763262c07409d2bc47bd2a949d';const voices=[
   {
     "Name": "Sans",
     "Hz": 134,

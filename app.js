@@ -36,10 +36,33 @@ $('theme').onclick=()=>{
  cancelAnimationFrame(frame);draw();
 };
 audio.onplay=()=>{state(true);cancelAnimationFrame(frame);draw()};audio.onended=()=>{audio.currentTime=0;draw()};choose(0);
-const filename='VoxRelay-Setup-1.3.2-x64.exe';
 $('digest').textContent=checksum;
-$('download').onclick=async()=>{
- const a=document.createElement('a');a.download=filename;
- a.href=filename;a.click();};
-
-
+if(location.protocol==='file:'){
+ const link=$('download'),panel=$('local'),field=$('folder');
+ const folder=new URL('.',location.href);
+ field.value=decodeURIComponent(folder.pathname).replace(/^\/(?=[a-z]:)/i,'').replaceAll('/','\\');
+ link.removeAttribute('download');
+ link.href='#local';
+ link.setAttribute('aria-controls','local');
+ link.setAttribute('aria-expanded','false');
+ $('cta').textContent='설치 파일 위치 보기';
+ $('arrow').textContent='＋';
+ link.onclick=e=>{
+   e.preventDefault();
+   panel.hidden=!panel.hidden;
+   link.setAttribute('aria-expanded',String(!panel.hidden));
+   $('arrow').textContent=panel.hidden?'＋':'−';
+   if(!panel.hidden)panel.scrollIntoView({block:'nearest'});
+ };
+ field.onclick=()=>field.select();
+ $('copyPath').onclick=async()=>{
+   field.select();
+   try{
+     await navigator.clipboard.writeText(field.value);
+     $('copyPath').textContent='복사 완료 · 탐색기 주소창에 붙여넣기';
+   }catch{
+     field.focus();field.select();
+     $('copyPath').textContent='Ctrl+C로 경로 복사';
+   }
+ };
+}
